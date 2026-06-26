@@ -1,0 +1,190 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/7.0.0/css/all.min.css">
+    
+    <link rel="stylesheet" href="./bootstrap.min.css">
+    <style>
+        input{
+            display: inline-block;
+
+        }
+        .passwordD{
+            width: 20%;
+        }
+        i:not(ul li i){
+            position: absolute;
+            right: 0;
+            top: 5px;
+            cursor: pointer;
+
+        }
+        .fa-arrow-right,.n {
+            right: 0;
+            top: 50%;
+        }
+        .fa-arrow-left,.p{
+            left: 0;
+            top: 50%;
+
+        }
+
+        img{
+            height: 250px;
+
+        }
+
+        #textParagraph {
+            border: 1px solid black;
+            padding: 10px;
+            margin-bottom: 20px;
+        }
+        table {
+            border-collapse: collapse;
+        }
+        td {
+            padding: 10px;
+            vertical-align: top;
+        }
+        .my-slider{
+            width: 50%;
+            margin: auto;
+            margin-top: 20px;
+            
+            
+
+        }
+        .my-slider img{
+            border-radius: 10px;
+
+        }
+        .my-slider .dDsc{
+            position: absolute;
+            bottom: 0;
+            backdrop-filter: blue;
+            background-origin:text ;
+            background-color: rgba( 127,133,90,0.5);
+
+
+        }
+    </style>
+</head>
+<body>
+
+    <form action="">
+        <input type="text" name="" id="name">
+        <select name="" id="gender">
+            <option value="opt1">female</option>
+            <option value="opt2">male</option>
+        </select>
+        <div class="passwordD position-relative"><input style="display:block;  width:100%;outline: none; border:one " type="password" id="password"> <i id="eye-icon-show" style="width:30px;height: 30px; font-size: larger;" class="fa-solid fa-eye"></i></div>
+        <input type="submit"  value="submit" id="submit">
+
+    </form>
+    <h3 id="display-data"> </h3>
+
+
+
+
+    <div class="myS position-relative mt-4 w-25 m-auto  text-center">
+        <img class="w-100 object-fit-fill rounded-2" src="./perso1.webp" alt="404">
+        <i id="btn-next" class="fa-solid fa-arrow-right"></i>
+        <i id="btn-prev" class="fa-solid fa-arrow-left"></i>
+        <ul id="point">
+            
+        </ul>
+    </div>
+
+
+
+   <p id="textParagraph">
+    Here is a paragraph of text that has various alignment characteristics that can be changed dynamically.
+    Click the radio buttons below to view combinations of text style settings.
+    </p>
+
+<form id="styleForm" onchange="updateStyle()">
+    <table border="1">
+        <tr>
+            <td>
+                <b>fontFamily</b><br>
+                <input type="radio" name="fontFamily" value="arial" checked> arial<br>
+                <input type="radio" name="fontFamily" value="courier"> courier<br>
+                <input type="radio" name="fontFamily" value="georgia"> georgia<br>
+                <input type="radio" name="fontFamily" value="impact"> impact<br>
+                <input type="radio" name="fontFamily" value="times new roman"> times new roman<br>
+                <input type="radio" name="fontFamily" value="verdana"> verdana<br>
+            </td>
+            <td>
+                <b>textAlign</b><br>
+                <input type="radio" name="textAlign" value="left" checked> left<br>
+                <input type="radio" name="textAlign" value="center"> center<br>
+                <input type="radio" name="textAlign" value="right"> right<br>
+                <input type="radio" name="textAlign" value="justify"> justify<br>
+            </td>
+            <td>
+                <b>lineHeight</b><br>
+                <input type="radio" name="lineHeight" value="normal" checked> normal<br>
+                <input type="radio" name="lineHeight" value="10px"> 10px<br>
+                <input type="radio" name="lineHeight" value="15px"> 15px<br>
+                <input type="radio" name="lineHeight" value="1.5"> 1.5<br>
+            </td>
+            <td>
+                <b>letterSpacing</b><br>
+                <input type="radio" name="letterSpacing" value="normal" checked> normal<br>
+                <input type="radio" name="letterSpacing" value="-1px"> -1px<br>
+                <input type="radio" name="letterSpacing" value="2px"> 2px<br>
+                <input type="radio" name="letterSpacing" value="3px"> 3px<br>
+            </td>
+            <td>
+                <b>textIndent</b><br>
+                <input type="radio" name="textIndent" value="0px" checked> 0px<br>
+                <input type="radio" name="textIndent" value="5px"> 5px<br>
+                <input type="radio" name="textIndent" value="15px"> 15px<br>
+                <input type="radio" name="textIndent" value="25px"> 25px<br>
+            </td>
+            <td>
+                <b>textTransform</b><br>
+                <input type="radio" name="textTransform" value="none" checked> none<br>
+                <input type="radio" name="textTransform" value="capitalize"> capitalize<br>
+                <input type="radio" name="textTransform" value="uppercase"> uppercase<br>
+                <input type="radio" name="textTransform" value="lowercase"> lowercase<br>
+            </td>
+            <td>
+                <b>textDecoration</b><br>
+                <input type="radio" name="textDecoration" value="none" checked> none<br>
+                <input type="radio" name="textDecoration" value="line-through"> line-through<br>
+                <input type="radio" name="textDecoration" value="overline"> overline<br>
+                <input type="radio" name="textDecoration" value="underline"> underline<br>
+            </td>
+        </tr>
+    </table>
+</form>
+
+
+
+
+<div class="my-slider position-relative">
+    <img id="imgs-slider" class="w-100" src="./perso1.webp" alt="">
+    <button class="position-absolute btn n bg-danger" id="two-slider-next" >next</button>
+    <button class="position-absolute btn p bg-danger" id="two-slider-prev" >previs</button>
+
+    <div class="dDsc w-100 p-3 ">
+
+            <h2 id="dsc"></h2>
+
+    </div>
+
+
+</div>
+
+
+
+
+
+
+ <script src="javascript.js"></script>   
+</body>
+</html>
